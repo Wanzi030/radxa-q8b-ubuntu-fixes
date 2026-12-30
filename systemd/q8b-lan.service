@@ -1,0 +1,15 @@
+[Unit]
+Description=Radxa Dragon Q8B dual Ethernet (TC956x)
+ConditionKernelVersion=7.3.0-23-generic
+ConditionPathExists=/sys/bus/pci/devices/0004:05:00.0
+ConditionPathExists=/sys/bus/pci/devices/0004:05:00.1
+After=NetworkManager.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/q8b-lan/7.3.0-23-generic
+ExecStart=/bin/bash ./load.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

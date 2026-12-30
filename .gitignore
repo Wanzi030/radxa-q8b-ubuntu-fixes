@@ -1,0 +1,10 @@
+/out/
+*.ko
+*.o
+*.mod
+*.mod.c
+.*.cmd
+Module.symvers
+modules.order
+*.dtbo
+/q8bnet/drivers/misc/q8b-lan.h

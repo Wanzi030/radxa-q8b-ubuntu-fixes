@@ -1,0 +1,50 @@
+/dts-v1/;
+/plugin/;
+&{/} {
+    q8b-lan {
+        port0 {
+            nvmem-cells = <&mac_addr0>;
+            nvmem-cell-names = "mac-address";
+            reset_gpio: gpio {
+                gpio-controller;
+                #gpio-cells = <2>;
+            };
+            ethernet {
+                phy-mode = "sgmii";
+                phy-handle = <&phy0>;
+                mdio {
+                    compatible = "snps,dwmac-mdio";
+                    #address-cells = <1>;
+                    #size-cells = <0>;
+                    phy0: ethernet-phy@1c {
+                        compatible = "ethernet-phy-id004d.d101";
+                        reg = <0x1c>;
+                        reset-gpios = <&reset_gpio 0 1>;
+                        reset-assert-us = <12000>;
+                        reset-deassert-us = <70000>;
+                    };
+                };
+            };
+        };
+        port1 {
+            nvmem-cells = <&mac_addr1>;
+            nvmem-cell-names = "mac-address";
+            ethernet {
+                phy-mode = "sgmii";
+                phy-handle = <&phy1>;
+                mdio {
+                    compatible = "snps,dwmac-mdio";
+                    #address-cells = <1>;
+                    #size-cells = <0>;
+                    phy1: ethernet-phy@1c {
+                        compatible = "ethernet-phy-id004d.d101";
+                        reg = <0x1c>;
+                        reset-gpios = <&reset_gpio 1 1>;
+                        reset-assert-us = <12000>;
+                        reset-deassert-us = <70000>;
+                    };
+                };
+            };
+        };
+    };
+};

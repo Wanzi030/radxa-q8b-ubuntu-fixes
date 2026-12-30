@@ -1,0 +1,18 @@
+[Unit]
+Description=Q8B Iris 视频编解码
+ConditionKernelVersion=7.3.0-23-generic
+ConditionPathExists=/sys/bus/platform/devices/aa00000.video-codec
+After=q8b-lan.service systemd-udev-trigger.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/q8b-media/7.3.0-23-generic
+ExecStartPre=/usr/bin/sha256sum -c q8b_iris.sha256
+ExecStartPre=/usr/sbin/modprobe qcom_iris
+ExecStart=/bin/sh -ec 'test -L /sys/bus/platform/devices/aa00000.video-codec/driver || /usr/sbin/insmod ./q8b_iris.ko'
+ExecStartPost=/bin/sh -ec 'cd /sys/bus/platform/devices/aa00000.video-codec/video4linux && grep -qx qcom-iris-decoder video*/name && grep -qx qcom-iris-encoder video*/name'
+TimeoutStartSec=15
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

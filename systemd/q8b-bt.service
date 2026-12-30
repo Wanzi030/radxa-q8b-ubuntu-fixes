@@ -1,0 +1,18 @@
+[Unit]
+Description=Q8B BE200 蓝牙供电
+ConditionKernelVersion=7.3.0-23-generic
+After=q8b-lan.service systemd-udev-trigger.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/q8b-media/7.3.0-23-generic
+ExecCondition=/usr/bin/grep -qx 0x8086 /sys/bus/pci/devices/0006:01:00.0/vendor
+ExecCondition=/usr/bin/grep -qx 0x272b /sys/bus/pci/devices/0006:01:00.0/device
+ExecStartPre=/usr/bin/sha256sum -c q8b_bt.sha256
+ExecStart=/bin/sh -ec 'test -d /sys/module/q8b_bt || /usr/sbin/insmod ./q8b_bt.ko'
+ExecStartPost=/bin/sh -ec 'until grep -qx 0036 /sys/bus/usb/devices/*/idProduct 2>/dev/null && test -e /sys/class/bluetooth/hci0 ; do sleep 1 ; done'
+TimeoutStartSec=25
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
